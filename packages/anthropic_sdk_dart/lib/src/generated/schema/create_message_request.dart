@@ -276,7 +276,7 @@ abstract class CreateMessageRequest with _$CreateMessageRequest {
     'tools',
     'top_k',
     'top_p',
-    'stream'
+    'stream',
   ];
 
   /// Perform validations on the schema property values
@@ -309,24 +309,18 @@ abstract class CreateMessageRequest with _$CreateMessageRequest {
 
 /// Available models. Mind that the list may not be exhaustive nor up-to-date.
 enum Models {
-  @JsonValue('claude-3-5-sonnet-latest')
-  claude35SonnetLatest,
-  @JsonValue('claude-3-5-sonnet-20241022')
-  claude35Sonnet20241022,
-  @JsonValue('claude-3-5-sonnet-20240620')
-  claude35Sonnet20240620,
-  @JsonValue('claude-3-opus-latest')
-  claude3OpusLatest,
-  @JsonValue('claude-3-opus-20240229')
-  claude3Opus20240229,
-  @JsonValue('claude-3-sonnet-20240229')
-  claude3Sonnet20240229,
+  @JsonValue('claude-opus-4-1-20250805')
+  claudeOpus4120250805,
+  @JsonValue('claude-opus-4-20250514')
+  claudeOpus420250514,
+  @JsonValue('claude-sonnet-4-20250514')
+  claudeSonnet420250514,
+  @JsonValue('claude-3-7-sonnet-20250219')
+  claude37Sonnet20250219,
+  @JsonValue('claude-3-5-haiku-20241022')
+  claude35Haiku20241022,
   @JsonValue('claude-3-haiku-20240307')
   claude3Haiku20240307,
-  @JsonValue('claude-2.1')
-  claude21,
-  @JsonValue('claude-2.0')
-  claude20,
 }
 
 // ==========================================
@@ -342,14 +336,10 @@ sealed class Model with _$Model {
   const Model._();
 
   /// Available models. Mind that the list may not be exhaustive nor up-to-date.
-  const factory Model.model(
-    Models value,
-  ) = ModelCatalog;
+  const factory Model.model(Models value) = ModelCatalog;
 
   /// The ID of the model to use for this request.
-  const factory Model.modelId(
-    String value,
-  ) = ModelId;
+  const factory Model.modelId(String value) = ModelId;
 
   /// Object construction from a JSON representation
   factory Model.fromJson(Map<String, dynamic> json) => _$ModelFromJson(json);
@@ -371,9 +361,7 @@ class _ModelConverter implements JsonConverter<Model, Object?> {
     if (data is String) {
       return ModelId(data);
     }
-    throw Exception(
-      'Unexpected value for Model: $data',
-    );
+    throw Exception('Unexpected value for Model: $data');
   }
 
   @override
@@ -399,14 +387,12 @@ sealed class CreateMessageRequestSystem with _$CreateMessageRequestSystem {
   const CreateMessageRequestSystem._();
 
   /// An array of content blocks.
-  const factory CreateMessageRequestSystem.blocks(
-    List<Block> value,
-  ) = SystemMessageContentBlocks;
+  const factory CreateMessageRequestSystem.blocks(List<Block> value) =
+      SystemMessageContentBlocks;
 
   /// A single text block.
-  const factory CreateMessageRequestSystem.text(
-    String value,
-  ) = SystemMessageContentText;
+  const factory CreateMessageRequestSystem.text(String value) =
+      SystemMessageContentText;
 
   /// Object construction from a JSON representation
   factory CreateMessageRequestSystem.fromJson(Map<String, dynamic> json) =>
@@ -424,16 +410,16 @@ class _CreateMessageRequestSystemConverter
       return null;
     }
     if (data is List && data.every((item) => item is Map)) {
-      return SystemMessageContentBlocks(data
-          .map((i) => Block.fromJson(i as Map<String, dynamic>))
-          .toList(growable: false));
+      return SystemMessageContentBlocks(
+        data
+            .map((i) => Block.fromJson(i as Map<String, dynamic>))
+            .toList(growable: false),
+      );
     }
     if (data is String) {
       return SystemMessageContentText(data);
     }
-    throw Exception(
-      'Unexpected value for CreateMessageRequestSystem: $data',
-    );
+    throw Exception('Unexpected value for CreateMessageRequestSystem: $data');
   }
 
   @override

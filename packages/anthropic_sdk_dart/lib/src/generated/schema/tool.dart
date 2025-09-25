@@ -47,10 +47,10 @@ sealed class Tool with _$Tool {
 
   /// A tool that uses a mouse and keyboard to interact with a computer, and take screenshots.
 
-  @FreezedUnionValue('computer_20241022')
+  @FreezedUnionValue('computer_20250124')
   const factory Tool.computerUse({
     /// The type of tool.
-    @Default('computer_20241022') String type,
+    @Default('computer_20250124') String type,
 
     /// The name of the tool.
     @Default('computer') String name,
@@ -75,10 +75,10 @@ sealed class Tool with _$Tool {
 
   /// A tool for viewing, creating and editing files.
 
-  @FreezedUnionValue('text_editor_20241022')
+  @FreezedUnionValue('text_editor_20250124')
   const factory Tool.textEditor({
     /// The type of tool.
-    @Default('text_editor_20241022') String type,
+    @Default('text_editor_20250124') String type,
 
     /// The name of the tool.
     @Default('str_replace_editor') String name,
@@ -94,10 +94,10 @@ sealed class Tool with _$Tool {
 
   /// A tool for running commands in a bash shell.
 
-  @FreezedUnionValue('bash_20241022')
+  @FreezedUnionValue('bash_20250124')
   const factory Tool.bash({
     /// The type of tool.
-    @Default('bash_20241022') String type,
+    @Default('bash_20250124') String type,
 
     /// The name of the tool.
     @Default('bash') String name,
@@ -116,10 +116,10 @@ sealed class Tool with _$Tool {
 // ==========================================
 
 enum ToolEnumType {
-  @JsonValue('computer_20241022')
-  computer20241022,
-  @JsonValue('text_editor_20241022')
-  textEditor20241022,
-  @JsonValue('bash_20241022')
-  bash20241022,
+  @JsonValue('computer_20250124')
+  computer20250124,
+  @JsonValue('text_editor_20250124')
+  textEditor20250124,
+  @JsonValue('bash_20250124')
+  bash20250124,
 }
